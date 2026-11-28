@@ -7,7 +7,7 @@
 * The plugin also gives a recap after each game with relevant stats from the game. Working on filling this out, feedback appreciated.
 
 * Latest version also includes a toggleable setting for who has ghost priority + current ghost, as well as an overlay for recently faced opponents that follows the BG ruleset.
-These features can be toggled on/off in Settings > Plugins > OFC-Meter.
+These features can be toggled on/off in Settings > Plugins > OFC-Meter. **Ghost tracking/prio is experimental and could be against Blizzard TOS**. 
 
 **Known issues:** The recap feature still has issues deciding on shared placements correctly. If two players are at the exact same health total the markers can be placed in the wrong spots sometimes. Working on this! 
 
