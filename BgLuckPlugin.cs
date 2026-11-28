@@ -19,8 +19,7 @@ using Core = Hearthstone_Deck_Tracker.API.Core;
 
 namespace BgLuck
 {
-	/// Logs Battlegrounds combat odds and results, plus per-player tier history and recruit-phase board stats.
-	/// 
+	/// Logs Battlegrounds combat odds + results, and per-player tier history and recruit-phase board stats for recap.///
 	public class BgLuckPlugin : IPlugin
 	{
 		private const int LocalPlacementPlayerKey = 0;
