@@ -514,7 +514,7 @@ namespace BgLuck
 			_combat = null;
 		}
 
-		/// <summary>Called by HDT roughly every 100 ms on the UI thread.</summary>
+
 		public void OnUpdate()
 		{
 			if((DateTime.Now - _lastPoll).TotalMilliseconds < 400)
@@ -633,8 +633,8 @@ namespace BgLuck
 
 				if(_combatInvoker == null)
 				{
-					// Look for an invoker that has just entered the Combat state. createInstanceIfNoneFound = false
-					// so we never create or disturb HDT's own instances.
+
+
 					var turn = game.GetTurnNumber();
 					var inv = _getInstance.Invoke(null, new object[] { gameId, turn, false });
 					if(inv != null && StateOf(inv) == "Combat" && !_game.SeenInvokers.Contains(inv))
@@ -895,7 +895,7 @@ namespace BgLuck
 			if(game?.Entities == null || playerId <= 0)
 				return false;
 
-			// Only the local player has a player entity that matches PLAYER_ID (HDT's Entity.IsPlayer).
+			// Only the local player has a player entity that matches PLAYER_ID
 			var state = game.Entities.Values
 				.Where(entity => entity != null && entity.IsPlayer
 					&& entity.GetTag(HearthDb.Enums.GameTag.PLAYER_ID) == playerId)
@@ -1362,7 +1362,7 @@ namespace BgLuck
 			if(!playerMmr.HasValue || playerMmr.Value <= 0 || !gain.HasValue || !placement.HasValue)
 				return null;
 
-			// With the actual placement known, use its avg-opponent estimate directly.
+			// With the actual placement known, use its avg-opponent estimate directly. Reversed formula as used on Wallii.gg, but with known varaibles
 			var averageOpponentMmr = playerMmr.Value
 				- 148.1181435 * (100 - ((placement.Value - 1) * (200.0 / 7.0) + gain.Value));
 			if(double.IsNaN(averageOpponentMmr) || double.IsInfinity(averageOpponentMmr))
@@ -1582,7 +1582,6 @@ namespace BgLuck
 
 		private void FinishCombat(object invoker, CombatLog c)
 		{
-			// --- actual result: public fields on the invoker, set as hero-vs-hero attacks happen ---
 			var lastHero = Get(invoker, "LastAttackingHero") as Entity;
 			var heroAtk = Convert.ToInt32(Get(invoker, "LastAttackingHeroAttack") ?? 0);
 			if(lastHero == null)
@@ -1602,7 +1601,7 @@ namespace BgLuck
 				c.ActualDamageTaken = CapDamageTaken(heroAtk, c);
 			}
 
-			// --- simulator output ---
+			// simulator output
 			var output = Get(invoker, "Output");
 			if(output == null)
 			{
@@ -1620,8 +1619,6 @@ namespace BgLuck
 				var raw = Get(output, "damageResults");
 				try
 				{
-					// ASSUMPTION (verify against your first logged game): one int per simulation,
-					// positive = I deal damage, negative = I take damage, 0 = tie.
 					var results = new List<int>();
 					var uncappedResults = new List<int>();
 					foreach(var o in (IEnumerable)raw)
@@ -1643,7 +1640,6 @@ namespace BgLuck
 			Save();
 		}
 
-		/// <summary>Converts simulated outcomes to damage taken, counting wins and ties as zero.</summary>
 		private static void ApplyDistribution(CombatLog c, List<int> results)
 		{
 			if(results.Count == 0)
